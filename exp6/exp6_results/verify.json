@@ -1,0 +1,43 @@
+{
+  "verify": {
+    "CVE-2023-30861|升级前": {
+      "version": "2.2.4",
+      "ground_truth": "命中",
+      "model": "命中",
+      "correct": true,
+      "model_evidence": "**升级前（Flask 2.2.4）是否命中**：**命中**"
+    },
+    "CVE-2023-30861|升级后": {
+      "version": "3.0.3",
+      "ground_truth": "未命中",
+      "model": "未命中",
+      "correct": true,
+      "model_evidence": "**升级后（Flask 3.0.3）是否命中**：**未命中**"
+    },
+    "CVE-2024-34069|升级前": {
+      "version": "2.2.3",
+      "ground_truth": "命中",
+      "model": "命中",
+      "correct": true,
+      "model_evidence": "**升级前（Werkzeug 2.2.3）是否命中**：**命中**"
+    },
+    "CVE-2024-34069|升级后": {
+      "version": "3.0.3",
+      "ground_truth": "未命中",
+      "model": "未命中",
+      "correct": true,
+      "model_evidence": "**升级后（Werkzeug 3.0.3）是否命中**：**未命中**"
+    }
+  },
+  "correct": 4,
+  "total": 4,
+  "model": {
+    "model": "deepseek-flash",
+    "finish_reason": "stop"
+  },
+  "usage": {
+    "prompt": 486,
+    "completion": 1106,
+    "total": 1592
+  }
+}

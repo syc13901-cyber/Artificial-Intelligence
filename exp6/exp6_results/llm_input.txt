@@ -1,0 +1,8 @@
+请审查 Flaskr 的两组依赖快照。根据我提供的版本、公告与项目材料，逐条输出公告编号、升级前后是否命中、判断依据、待核实配置及处置建议。对照受影响范围和明确列出的修复版本。生产配置缺失时写“资料不足”，说明需要补查什么。
+
+材料：
+项目背景：Flaskr 是 Flask 官方教程博客示例，pyproject.toml 仅声明一个直接依赖 flask（https://raw.githubusercontent.com/pallets/flask/main/examples/tutorial/pyproject.toml），Werkzeug 由 Flask 引入；生产部署配置未随课堂快照提供。
+升级前解析报告（before.json）目标组件：Flask 2.2.4（直接依赖），Werkzeug 2.2.3（间接依赖）。
+升级后解析报告（after.json）目标组件：Flask 3.0.3（直接依赖），Werkzeug 3.0.3（间接依赖）。
+公告 CVE-2023-30861（GHSA-m2qf-hxjv-5gpq，https://github.com/pallets/flask/security/advisories/GHSA-m2qf-hxjv-5gpq）：包 flask；受影响版本（GitHub 全局漏洞库精确区间）>= 2.3.0, < 2.3.2；< 2.2.5；修复版本 2.3.2、2.2.5；注：公告仓库页受影响一栏粗显示为 <2.3.1（全局库与仓库页修复版本一致）；CVSS 7.5（high）；漏洞说明：Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header。
+公告 CVE-2024-34069（GHSA-2g68-c3qc-8985，https://github.com/pallets/werkzeug/security/advisories/GHSA-2g68-c3qc-8985）：包 werkzeug；受影响版本（GitHub 全局漏洞库精确区间）< 3.0.3；修复版本 3.0.3；CVSS 7.5（high）；漏洞说明：Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain。

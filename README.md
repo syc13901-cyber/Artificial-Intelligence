@@ -1,6 +1,6 @@
 # 人工智能课程实验
 
-本仓库收录《人工智能》课程的 5 次实验作业，按完成时间顺序排列。仓库只包含**实验代码与运行结果**，不含提交给课程的实验报告文档。
+本仓库收录《人工智能》课程的 6 次实验作业（含期末作业），按完成时间顺序排列。仓库只包含**实验代码与运行结果**，不含提交给课程的实验报告文档。
 
 | 实验 | 主题 | 关键技术 | 关键结果 | 完成日期 |
 |------|------|----------|----------|----------|
@@ -9,6 +9,7 @@
 | [实验 3](exp3/) | CNN 图像分类 | PyTorch CNN、数据增强、超参对比 | CIFAR-10 测试集 62.15%（10 epoch） | 2026-10-21 |
 | [实验 4](exp4/) | 文本分类与朴素贝叶斯 | TF-IDF + MultinomialNB Pipeline | 4 类 87.52% / 20 类 67.79% | 2026-10-28 |
 | [实验 5](exp5/) | 大模型 API 与提示词工程 | DeepSeek API、开放式 vs 结构化 JSON 提示词 | B 组五字段全对，三次调用约 0.0010 元 | 2026-11-10 |
+| [实验 6](exp6/) | 期末作业：Flaskr 依赖审查与修复验收 | pip --dry-run --report 依赖解析、GHSA 公告核对、DeepSeek 审查与逐条核验 | 升级前均命中/升级后均未命中，模型判断 4/4 | 2026-11-22 |
 
 ## 目录结构
 
@@ -18,6 +19,7 @@
 ├── exp3/    第三次实验：CNN 图像分类（CIFAR-10）
 ├── exp4/    第四次实验：20 Newsgroups 文本分类（朴素贝叶斯）
 ├── exp5/    第五次实验：DeepSeek API 提示词对比
+├── exp6/    第六次实验（期末作业）：Flaskr 软件依赖审查与修复验收
 ├── tools/   辅助脚本（实验报告与日志截图的生成管线，报告本身不入库）
 └── expN/expN_results/  各实验的运行日志、数值汇总与图表
 ```
@@ -25,7 +27,7 @@
 ## 环境要求
 
 - Python 3.10+
-- 依赖按实验不同：`numpy`、`matplotlib`、`pillow`（exp1）；`scikit-learn`（exp2/exp4）；`torch` + `torchvision`（exp3）；`openai` SDK（exp5）
+- 依赖按实验不同：`numpy`、`matplotlib`、`pillow`（exp1）；`scikit-learn`（exp2/exp4）；`torch` + `torchvision`（exp3）；`openai` SDK（exp5/exp6）
 - 数据集（Iris、CIFAR-10、20 Newsgroups）均由脚本自动下载，无需手动准备
 
 ## 运行方式
@@ -47,6 +49,9 @@ cd exp4 && python exp4.py
 cd exp5
 $env:DEEPSEEK_API_KEY = "你的密钥"
 python experiment5.py
+
+# 实验 6/期末作业（在空目录运行；密钥可选，不设置则跳过大模型步骤）
+cd exp6 && python exp6.py
 ```
 
 ## 说明

@@ -1,0 +1,143 @@
+{
+  "before": [
+    {
+      "name": "Flask",
+      "version": "2.2.4",
+      "url": "https://files.pythonhosted.org/packages/cf/e6/cfd7227e18fc44a56594a7b7df21b7ac63954ea652987e6da7707aba6064/Flask-2.2.4-py3-none-any.whl"
+    },
+    {
+      "name": "Werkzeug",
+      "version": "2.2.3",
+      "url": "https://files.pythonhosted.org/packages/f6/f8/9da63c1617ae2a1dec2fbf6412f3a0cfe9d4ce029eccbda6e1e4258ca45f/Werkzeug-2.2.3-py3-none-any.whl"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "url": "https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "url": "https://files.pythonhosted.org/packages/3f/bf/62495e180b7000aaf30000fff849e933f74264638057176cf46852500adc/markupsafe-3.0.4-cp312-cp312-win_amd64.whl"
+    }
+  ],
+  "after": [
+    {
+      "name": "Flask",
+      "version": "3.0.3",
+      "url": "https://files.pythonhosted.org/packages/61/80/ffe1da13ad9300f87c93af113edd0638c75138c42a0994becfacac078c06/flask-3.0.3-py3-none-any.whl"
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.0.3",
+      "url": "https://files.pythonhosted.org/packages/9d/6e/e792999e816d19d7fcbfa94c730936750036d65656a76a5a688b57a656c4/werkzeug-3.0.3-py3-none-any.whl"
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0",
+      "url": "https://files.pythonhosted.org/packages/10/cb/f2ad4230dc2eb1a74edf38f1a38b9b52277f75bef262d8908e60d957e13c/blinker-1.9.0-py3-none-any.whl"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "url": "https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "url": "https://files.pythonhosted.org/packages/3f/bf/62495e180b7000aaf30000fff849e933f74264638057176cf46852500adc/markupsafe-3.0.4-cp312-cp312-win_amd64.whl"
+    }
+  ],
+  "advisories": [
+    {
+      "ghsa": "GHSA-m2qf-hxjv-5gpq",
+      "cve": "CVE-2023-30861",
+      "package": "flask",
+      "url": "https://github.com/pallets/flask/security/advisories/GHSA-m2qf-hxjv-5gpq",
+      "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header",
+      "severity": "high",
+      "cvss": 7.5,
+      "ranges": [
+        [
+          ">= 2.3.0, < 2.3.2",
+          "2.3.2"
+        ],
+        [
+          "< 2.2.5",
+          "2.2.5"
+        ]
+      ],
+      "repo_page_ranges": [
+        "<2.3.1"
+      ],
+      "description": "When all of the following conditions are met, a response containing data intended for one client may be cached and subsequently sent by a proxy to other clients. If the proxy also caches `Set-Cookie` headers, it may send one client's `session` cookie to other clients. The severity depends on the application's use of the session, and the proxy's behavior regarding cookies. The risk depends on _all_ these conditions being met.\n\n1. The application must be hosted behind a caching proxy that does not strip cookies or ignore responses with cookies.\n2. The application sets [`session.permanent = True`](https://flask.palletsprojects.com/en/2.3.x/api/#flask.session.permanent).\n2. The application does not access or modify the session at any point during a request.\n4. [`SESSION_REFRESH_EACH_REQUEST`](https://flask.palletsprojects.com/en/2.3.x/config/#SESSION_REFRESH_EACH_REQUEST) is enabled (the default).\n5. The application does not set a `Cache-Control` header to indicate that a page is private or should not be cached.\n\nThis happens because vulnerable versions of Flask only set the `Vary: Cookie` header when the session is accessed or modified, not when it is refreshed (re-sent to update the expiration) without being accessed or modified."
+    },
+    {
+      "ghsa": "GHSA-2g68-c3qc-8985",
+      "cve": "CVE-2024-34069",
+      "package": "werkzeug",
+      "url": "https://github.com/pallets/werkzeug/security/advisories/GHSA-2g68-c3qc-8985",
+      "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain",
+      "severity": "high",
+      "cvss": 7.5,
+      "ranges": [
+        [
+          "< 3.0.3",
+          "3.0.3"
+        ]
+      ],
+      "repo_page_ranges": [
+        "<3.0.3"
+      ],
+      "description": "The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and enter the debugger PIN, but if they are successful it allows access to the debugger even if it is only running on localhost. This also requires the attacker to guess a URL in the developer's application that will trigger the debugger."
+    }
+  ],
+  "manual_review": {
+    "CVE-2023-30861|升级前": {
+      "version": "2.2.4",
+      "judgment": "命中"
+    },
+    "CVE-2023-30861|升级后": {
+      "version": "3.0.3",
+      "judgment": "未命中"
+    },
+    "CVE-2024-34069|升级前": {
+      "version": "2.2.3",
+      "judgment": "命中"
+    },
+    "CVE-2024-34069|升级后": {
+      "version": "3.0.3",
+      "judgment": "未命中"
+    }
+  },
+  "model": {
+    "model": "deepseek-flash",
+    "finish_reason": "stop"
+  },
+  "usage": {
+    "prompt": 486,
+    "completion": 1106,
+    "total": 1592
+  },
+  "correct": 4
+}
