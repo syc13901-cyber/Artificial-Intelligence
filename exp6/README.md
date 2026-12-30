@@ -5,7 +5,7 @@
 ## 实验内容
 
 1. **项目与依赖**：抓取 [Flaskr 官方 pyproject.toml](https://github.com/pallets/flask/blob/main/examples/tutorial/pyproject.toml)，`dependencies` 仅声明 `"flask"`；由 before.json 中 Flask 2.2.4 的 `metadata.requires_dist`（`Werkzeug (>=2.2.2)` 等）证实依赖链 **Flaskr → Flask → Werkzeug**（Werkzeug 为间接依赖）。
-2. **两份解析报告**：空目录用 `py -3.12` 建 venv（Python 3.12.10，pip 升至 26.3），按手册执行两条 `pip install --dry-run --ignore-installed --only-binary=:all: --report` 命令，生成 pip 官方安装报告格式的 `before.json`（6 包）与 `after.json`（7 包，Flask 3.x 新增 blinker）。
+2. **两份解析报告**：在空目录中用 Python 3.12.10 建 venv（pip 升至 26.3），按手册执行两条 `pip install --dry-run --ignore-installed --only-binary=:all: --report` 命令，生成 pip 官方安装报告格式的 `before.json`（6 包）与 `after.json`（7 包，Flask 3.x 新增 blinker）。
 3. **官方公告**：抓取公告 A（CVE-2023-30861 / GHSA-m2qf-hxjv-5gpq，flask，CVSS 7.5）与公告 B（CVE-2024-34069 / GHSA-2g68-c3qc-8985，werkzeug，CVSS 7.5），并与公告仓库页交叉核对。
 4. **人工排查**：升级前两项均命中、升级后均未命中；列出 7 项待核实的生产部署配置（公告 A 的 5 个触发条件 + 调试器开关 + 依赖锁定方式）。
 5. **大模型审查**：调用 DeepSeek `deepseek-flash`（输入 486 / 输出 1106 token，按讲义高峰价估算约 0.0098 元），完整输入与首次输出原文保留在 `exp6_results/llm_input.txt`、`llm_output.txt`。
@@ -28,13 +28,20 @@
 密钥只从环境变量读取，代码与输出均不含密钥；不设置密钥时自动跳过大模型步骤（其余步骤照常）：
 
 ```powershell
-# 在空目录执行（脚本自动建 .venv、生成 before/after.json、抓公告、调模型、核验）
+# 在仓库根目录安装依赖（仅首次）
+python -m pip install -r requirements.txt
+
+# 进入 exp6 目录执行（脚本自动建 .venv、生成 before/after.json、抓公告、调模型、核验）
+cd exp6
 $env:DEEPSEEK_API_KEY = "你的密钥"   # 可选
 python exp6.py
 ```
 
+当前脚本用启动它的 Python 解释器创建项目内 `.venv`，Windows/Linux 路径均支持；要复现原始报告中的 pip 解析结果，建议使用 Python 3.12。若平台更改模型名，可设置 `DEEPSEEK_MODEL` 覆盖默认的 `deepseek-flash`。完整大模型步骤还需要安装根目录 `requirements.txt` 中的 `openai`；不设密钥时会自动跳过该步骤。
+
 ## 说明
 
 - 手册建议 Python 3.11，本机未安装；实际用 `py -3.12`（Python 3.12.10），目标包与多数依赖均为 `py3-none-any` 纯 Python wheel，解析结果不受影响。
+- `before.json`、`after.json`、公告 JSON 与 `pyproject_flaskr.toml` 是原始运行时的快照。重跑脚本会重新联网抓取 Flaskr 的 `main` 分支、最新公告并让 pip 重新解析依赖，因此次要依赖版本、公告元数据、token 数与模型输出都可能变化；原始报告中的数值应结合这些快照核对，不同日期重跑时不应期待与快照逐字相同。
 - 手册链接的 pip 报告格式：https://pip.pypa.io/en/stable/reference/installation-report/
 - `第6次实验报告.docx` 为提交给课程的报告，不入库；本目录保留代码与全部运行证据（日志、两份 JSON、公告 JSON、人工排查/核验 JSON、大模型输入输出原文、截图与版本对照图）。

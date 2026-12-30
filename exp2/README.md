@@ -24,11 +24,11 @@
 python exp2.py
 ```
 
-结果自动输出到 `exp2_results/`（CSV 汇总、混淆矩阵、分类报告、运行日志、决策边界图）。
+结果自动输出到 `exp2_results/`（全部 CSV 汇总、混淆矩阵、分类报告、运行日志与 Markdown 摘要）；k=1/5/11 的决策边界对比图写到本实验目录的 `knn_decision_boundaries_k1_k5_k11.png`。脚本按自身所在目录定位输出，因此从仓库根目录或 `exp2/` 内运行均可。
 
 ## 依赖
 
-scikit-learn、matplotlib
+numpy、scikit-learn、matplotlib（版本见仓库根目录 `requirements.txt`）
 
 ## 文件说明
 
@@ -37,4 +37,4 @@ scikit-learn、matplotlib
 | `exp2.py` | 实验源码（原提交包中的文件名为 `2.py`） |
 | `exp2_console_2026-10-03.png` | 运行控制台截图（原文件名"屏幕截图 2026-10-03 165511.png"） |
 | `knn_decision_boundaries_k1_k5_k11.png` | k=1/5/11 决策边界对比图 |
-| `exp2_results/` | 全部数值汇总（CSV）、混淆矩阵、分类报告、运行日志与图表 |
+| `exp2_results/` | 全部数值汇总（CSV）、混淆矩阵、分类报告、运行日志与 Markdown 摘要，均由 `exp2.py` 一键重新生成 |

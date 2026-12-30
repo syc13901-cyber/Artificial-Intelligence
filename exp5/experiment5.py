@@ -18,7 +18,9 @@ from pathlib import Path
 from openai import OpenAI
 
 BASE_URL = "https://api.deepseek.com"
-MODEL = "deepseek-flash"  # 讲义指定模型；若平台提示模型不存在，改为你账号可用的低价模型
+MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+# 默认使用讲义指定的 deepseek-flash；平台模型列表变化时，可通过
+# $env:DEEPSEEK_MODEL = "你的账号可用的模型" 覆盖，并在结果说明中注明实际模型。
 
 OUT = Path("exp5_results")
 OUT.mkdir(exist_ok=True)

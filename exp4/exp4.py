@@ -36,7 +36,9 @@ REMOVE = ("headers", "footers", "quotes")
 CATS4 = ["rec.sport.baseball", "sci.space", "comp.graphics", "talk.politics.misc"]
 CATS2 = ["sci.electronics", "sci.med"]
 
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei"]
+plt.rcParams["font.sans-serif"] = [
+    "Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "DejaVu Sans"
+]
 plt.rcParams["axes.unicode_minus"] = False
 
 

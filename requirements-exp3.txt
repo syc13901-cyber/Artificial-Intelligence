@@ -1,0 +1,8 @@
+# 实验 3：与原运行一致的 CPU 版 PyTorch（Windows/Linux x64）
+# 安装：python -m pip install -r requirements-exp3.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.6.0
+matplotlib==3.11.2
+pillow==13.0.0
+torch==2.14.0+cpu
+torchvision==0.29.0+cpu

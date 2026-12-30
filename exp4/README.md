@@ -31,7 +31,13 @@ python exp4.py
 
 ## 依赖
 
-scikit-learn、matplotlib
+scikit-learn、matplotlib、numpy（版本见仓库根目录 `requirements.txt`）
+
+## 复现说明
+
+- 首次运行由 scikit-learn 下载 20 Newsgroups 数据集并缓存到用户目录；数据划分固定 `random_state=42`。
+- 连续文本向量化与线性模型在 CPU 上运行，整套实验通常需数分钟；训练耗时随硬件变化，准确率在锁定依赖版本下可复现到所示精度。
+- 图表优先使用微软雅黑/黑体/Noto CJK 字体；Linux 未安装中文字体时计算与输出文件仍会生成，只是中文标签可能显示为方框。
 
 ## 文件说明
 

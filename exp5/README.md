@@ -30,7 +30,13 @@ $env:DEEPSEEK_API_KEY = "你的密钥"
 python experiment5.py
 ```
 
-依赖：openai SDK（`python -m pip install openai`）
+依赖：openai SDK（版本见仓库根目录 `requirements.txt`）
+
+## 复现说明
+
+- 三次调用没有固定随机种子，且 `deepseek-flash` 是平台模型别名；因此每次输出的具体措辞、是否能直接解析为 JSON、token 数和费用都会变化。仓库记录的 138/87 token、0.0010 元及逐字输出是 2026-11-10 当次运行的样本，不是重跑时必然完全相同的常量。
+- 如平台更改模型名，可设置环境变量 `DEEPSEEK_MODEL` 使用账号当前可用的模型；复现时应在实验记录中注明实际模型与运行日期。
+- 实验流程本身（三种提示词调用、JSON 解析、字段核对与费用计算）完全由 `experiment5.py` 实现；脚本不包含任何密钥。
 
 ## 文件说明
 

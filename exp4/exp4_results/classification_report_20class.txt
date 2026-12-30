@@ -1,0 +1,26 @@
+                          precision    recall  f1-score   support
+
+             alt.atheism       0.76      0.18      0.28       319
+           comp.graphics       0.67      0.69      0.68       389
+ comp.os.ms-windows.misc       0.66      0.58      0.62       394
+comp.sys.ibm.pc.hardware       0.60      0.74      0.66       392
+   comp.sys.mac.hardware       0.77      0.67      0.71       385
+          comp.windows.x       0.81      0.77      0.79       395
+            misc.forsale       0.78      0.76      0.77       390
+               rec.autos       0.84      0.73      0.78       396
+         rec.motorcycles       0.87      0.74      0.80       398
+      rec.sport.baseball       0.92      0.80      0.85       397
+        rec.sport.hockey       0.57      0.93      0.71       399
+               sci.crypt       0.59      0.79      0.67       396
+         sci.electronics       0.72      0.52      0.60       393
+                 sci.med       0.89      0.76      0.82       396
+               sci.space       0.77      0.74      0.76       394
+  soc.religion.christian       0.37      0.93      0.53       398
+      talk.politics.guns       0.57      0.71      0.63       364
+   talk.politics.mideast       0.81      0.79      0.80       376
+      talk.politics.misc       0.89      0.28      0.43       310
+      talk.religion.misc       1.00      0.01      0.02       251
+
+                accuracy                           0.68      7532
+               macro avg       0.74      0.66      0.65      7532
+            weighted avg       0.74      0.68      0.66      7532

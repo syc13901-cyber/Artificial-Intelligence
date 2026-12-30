@@ -1,0 +1,218 @@
+{
+  "env": {
+    "python": "3.12.10",
+    "sklearn": "1.10.0"
+  },
+  "subset4": {
+    "cats": [
+      "comp.graphics",
+      "rec.sport.baseball",
+      "sci.space",
+      "talk.politics.misc"
+    ],
+    "train_n": 2239,
+    "test_n": 1490,
+    "features": 26575,
+    "fit_time": 0.39188360000844114,
+    "acc": 0.8751677852348994,
+    "f1_min": {
+      "cls": "talk.politics.misc",
+      "f1": 0.8315789473684211
+    },
+    "f1_max": {
+      "cls": "comp.graphics",
+      "f1": 0.9104859335038363
+    },
+    "top_pair": {
+      "true": "talk.politics.misc",
+      "pred": "sci.space",
+      "count": 40
+    },
+    "confmat": [
+      [
+        356,
+        14,
+        18,
+        1
+      ],
+      [
+        11,
+        377,
+        2,
+        7
+      ],
+      [
+        20,
+        25,
+        334,
+        15
+      ],
+      [
+        6,
+        27,
+        40,
+        237
+      ]
+    ],
+    "predict3": [
+      {
+        "text": "The shuttle launch was delayed due to weather conditions at the space center.",
+        "pred": "sci.space"
+      },
+      {
+        "text": "He hit a home run in the ninth inning to win the game.",
+        "pred": "rec.sport.baseball"
+      },
+      {
+        "text": "My graphics card cannot run this 3D rendering software smoothly.",
+        "pred": "comp.graphics"
+      }
+    ]
+  },
+  "remove_compare": {
+    "with_remove": 0.8751677852348994,
+    "without_remove": 0.9422818791946309
+  },
+  "pair2": {
+    "cats": [
+      "sci.electronics",
+      "sci.med"
+    ],
+    "train_n": 1185,
+    "test_n": 789,
+    "acc": 0.917617237008872,
+    "cm": [
+      [
+        349,
+        44
+      ],
+      [
+        21,
+        375
+      ]
+    ]
+  },
+  "full20": {
+    "train_n": 11314,
+    "test_n": 7532,
+    "features": 101322,
+    "fit_time": 2.3112079999991693,
+    "acc": 0.6779075942644716,
+    "top_pairs": [
+      {
+        "true": "alt.atheism",
+        "pred": "soc.religion.christian",
+        "count": 188
+      },
+      {
+        "true": "talk.religion.misc",
+        "pred": "soc.religion.christian",
+        "count": 167
+      },
+      {
+        "true": "talk.politics.misc",
+        "pred": "talk.politics.guns",
+        "count": 102
+      },
+      {
+        "true": "sci.electronics",
+        "pred": "sci.crypt",
+        "count": 51
+      },
+      {
+        "true": "comp.os.ms-windows.misc",
+        "pred": "comp.sys.ibm.pc.hardware",
+        "count": 51
+      },
+      {
+        "true": "talk.politics.misc",
+        "pred": "soc.religion.christian",
+        "count": 45
+      },
+      {
+        "true": "comp.sys.mac.hardware",
+        "pred": "comp.sys.ibm.pc.hardware",
+        "count": 44
+      },
+      {
+        "true": "rec.sport.baseball",
+        "pred": "rec.sport.hockey",
+        "count": 38
+      },
+      {
+        "true": "talk.politics.mideast",
+        "pred": "soc.religion.christian",
+        "count": 37
+      },
+      {
+        "true": "talk.politics.guns",
+        "pred": "soc.religion.christian",
+        "count": 35
+      }
+    ],
+    "f1_min": {
+      "cls": "talk.religion.misc",
+      "f1": 0.015810276679841896
+    },
+    "f1_max": {
+      "cls": "rec.sport.baseball",
+      "f1": 0.8544474393530997
+    }
+  },
+  "vec_variants": [
+    {
+      "variant": "baseline",
+      "acc4": 0.8751677852348994,
+      "n4": 26575,
+      "time4": 0.40678920000209473,
+      "acc20": 0.6779075942644716,
+      "n20": 101322,
+      "time20": 2.3750683999969624
+    },
+    {
+      "variant": "max_df=0.5",
+      "acc4": 0.8751677852348994,
+      "n4": 26575,
+      "time4": 0.424638500000583,
+      "acc20": 0.6779075942644716,
+      "n20": 101322,
+      "time20": 2.322904600005131
+    },
+    {
+      "variant": "min_df=2",
+      "acc4": 0.8771812080536913,
+      "n4": 12774,
+      "time4": 0.37091700002201833,
+      "acc20": 0.6816250663834307,
+      "n20": 39115,
+      "time20": 2.15379720000783
+    },
+    {
+      "variant": "ngram_range=(1,2)",
+      "acc4": 0.8657718120805369,
+      "n4": 203092,
+      "time4": 1.3474724999978207,
+      "acc20": 0.6741901221455124,
+      "n20": 943737,
+      "time20": 8.38205640000524
+    }
+  ],
+  "clf_compare": {
+    "nb4": {
+      "acc": 0.8751677852348994,
+      "time": 0.39188360000844114
+    },
+    "lr4": {
+      "acc": 0.8644295302013423,
+      "time": 1.5473760000022594
+    },
+    "nb20": {
+      "acc": 0.6779075942644716,
+      "time": 2.3112079999991693
+    },
+    "lr20": {
+      "acc": 0.6909187466808284,
+      "time": 32.8000770000217
+    }
+  }
+}

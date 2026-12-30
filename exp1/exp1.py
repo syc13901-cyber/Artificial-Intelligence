@@ -1,4 +1,8 @@
+from pathlib import Path
+
 import numpy as np
+
+work_dir = Path(__file__).resolve().parent
 
 a = np.array([[1, 2, 3], [4, 5, 6]])
 print("a =\n", a)
@@ -80,7 +84,7 @@ axes[0].imshow(gray, cmap="gray"); axes[0].set_title("gray")
 axes[1].imshow(img);                   axes[1].set_title("rgb")
 for ax in axes: ax.axis("off")
 plt.tight_layout()
-plt.savefig("exp1_gradient.png", dpi=120)
+plt.savefig(work_dir / "exp1_gradient.png", dpi=120)
 print("已保存 exp1_gradient.png")
 
 # 加权平均灰度化（常用系数）
@@ -98,7 +102,7 @@ axes[1].imshow(flip_lr);  axes[1].set_title("flip left-right")
 axes[2].imshow(flip_ud);  axes[2].set_title("flip up-down")
 for ax in axes: ax.axis("off")
 plt.tight_layout()
-plt.savefig("exp1_flip.png", dpi=120)
+plt.savefig(work_dir / "exp1_flip.png", dpi=120)
 print("已保存 exp1_flip.png")
 
 # task 1: indexing and slicing
@@ -128,10 +132,8 @@ print("A @ B:\n", C)
 print("A @ B shape:", C.shape)
 
 # optional Task 2: load a real image, convert to grayscale, and flip left-right
-from pathlib import Path
 from PIL import Image
 
-work_dir = Path(__file__).resolve().parent
 photo_path = work_dir / "illit_concept_26(1).jpg"
 
 with Image.open(photo_path) as photo:

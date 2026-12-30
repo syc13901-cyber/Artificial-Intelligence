@@ -52,7 +52,8 @@ PROMPT = ("请审查 Flaskr 的两组依赖快照。根据我提供的版本、�
           "说明需要补查什么。")
 
 BASE_URL = "https://api.deepseek.com"
-MODEL = "deepseek-flash"  # 与实验五一致的课程指定模型
+MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+# 默认使用课程指定模型；平台模型列表变化时可用环境变量覆盖。
 
 
 class Tee:
@@ -120,15 +121,15 @@ def run(cmd: list[str]) -> None:
 
 
 def venv_python() -> Path:
-    """返回虚拟环境里的 python.exe；没有就按手册创建（优先 py -3.12）。"""
-    vp = Path(".venv/Scripts/python.exe")
+    """用当前解释器创建并返回跨平台的 .venv Python 路径。"""
+    if os.name == "nt":
+        vp = Path(".venv/Scripts/python.exe")
+    else:
+        vp = Path(".venv/bin/python")
     if vp.exists():
         print("虚拟环境 .venv 已存在，跳过创建")
         return vp
-    if shutil.which("py"):
-        run(["py", "-3.12", "-m", "venv", ".venv"])
-    else:  # 手册：系统只有 python 命令时
-        run([sys.executable, "-m", "venv", ".venv"])
+    run([sys.executable, "-m", "venv", ".venv"])
     return vp
 
 

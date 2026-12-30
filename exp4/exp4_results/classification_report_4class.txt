@@ -1,0 +1,10 @@
+                    precision    recall  f1-score   support
+
+     comp.graphics       0.91      0.92      0.91       389
+rec.sport.baseball       0.85      0.95      0.90       397
+         sci.space       0.85      0.85      0.85       394
+talk.politics.misc       0.91      0.76      0.83       310
+
+          accuracy                           0.88      1490
+         macro avg       0.88      0.87      0.87      1490
+      weighted avg       0.88      0.88      0.87      1490
